@@ -45,6 +45,18 @@ This effect replaces it. If both are enabled, a dialog asks whether to disable W
 
 For Debian-based distributions with Plasma 6. Tested with KWin 6.7.4 on Wayland only.
 
+### Package (easiest)
+
+Download the `.deb` from the [latest release](https://github.com/Spider19996/geometry-change-mod/releases/latest) and install it:
+
+```sh
+sudo apt install ./geometry-change-mod_*_all.deb
+```
+
+Log out and in again. The package compiles the effect on your machine, and again after KWin updates. If Wobbly Windows is enabled, a dialog asks to disable it. Remove it with `sudo apt remove geometry-change-mod`.
+
+### From source
+
 ```sh
 git clone https://github.com/Spider19996/geometry-change-mod.git
 cd geometry-change-mod
@@ -55,7 +67,7 @@ Log out and in again. That's it.
 
 The script installs the build tools, builds the effect, enables it and disables Wobbly Windows.
 
-**KWin updates:** `apt` rebuilds the effect automatically afterwards, just log in again. If a new KWin version changes its interfaces the build can fail; a dialog lets you view or copy the log (also in `/var/log/geometry-change-mod.log`).
+**KWin updates** (both ways): `apt` rebuilds the effect automatically afterwards, just log in again. If a new KWin version changes its interfaces the build can fail; a dialog lets you view or copy the log (also in `/var/log/geometry-change-mod.log`).
 
 **Updating the mod:** `git pull && ./install.sh`
 
