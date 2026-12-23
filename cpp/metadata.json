@@ -1,0 +1,12 @@
+{
+    "X-KDE-ConfigModule": "kwin_geometry_change_mod_config",
+    "KPlugin": {
+        "Category": "Appearance",
+        "Description": "Wobbles windows that are dragged, or moved and resized by scripts such as tilers",
+        "Description[de]": "Lässt Fenster wabern, wenn du sie ziehst oder Skripte sie verschieben",
+        "EnabledByDefault": false,
+        "License": "GPL",
+        "Name": "Geometry Change Mod",
+        "Version": "1.5-mod.2"
+    }
+}

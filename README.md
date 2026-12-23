@@ -1,10 +1,7 @@
 # Geometry Change Mod
 
-Fork of [peterfajdiga/kwin4_effect_geometry_change](https://github.com/peterfajdiga/kwin4_effect_geometry_change) (GPLv3), based on version 1.5.
+Fork of [peterfajdiga/kwin4_effect_geometry_change](https://github.com/peterfajdiga/kwin4_effect_geometry_change) (GPLv3).
 
-Change: windows snapped into place by a tiling script such as Krohnkite after you drag and release them are animated instead of jumping.
+Wobbles windows that you drag, or that tiling scripts such as Krohnkite move. The wobble code is taken from KDE's **Wobbly Windows** effect.
 
-It installs under its own ID (`kwin4_effect_geometry_change_mod`), so store updates of the original do not overwrite it. Enable only one of the two.
-
-## Installation
-Run `make install`, then enable the effect in System Settings.
+See [cpp/README.md](cpp/README.md) for credits and installation.

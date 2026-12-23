@@ -1,0 +1,5 @@
+File=wobblywindows.kcfg
+ClassName=GeometryChangeModConfig
+NameSpace=KWin
+Singleton=true
+Mutators=true
