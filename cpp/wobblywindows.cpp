@@ -11,6 +11,7 @@
 #include "effect/effecthandler.h"
 #include "geometrychangemodconfig.h"
 
+#include <QLocale>
 #include <KConfigGroup>
 #include <QDBusConnection>
 #include <QDBusMessage>
@@ -138,6 +139,12 @@ static qint64 now()
     return timer.elapsed();
 }
 
+// German on German systems, English everywhere else
+static QString tr2(const char *german, const char *english)
+{
+    return QString::fromUtf8(QLocale::system().language() == QLocale::German ? german : english);
+}
+
 GeometryChangeModEffect::GeometryChangeModEffect()
 {
     GeometryChangeModConfig::instance(effects->config());
@@ -244,10 +251,13 @@ bool GeometryChangeModEffect::originalActive()
     dialog->start(QStringLiteral("systemd-run"),
                   {QStringLiteral("--user"), QStringLiteral("--quiet"), QStringLiteral("--collect"), QStringLiteral("--wait"),
                    QStringLiteral("kdialog"), QStringLiteral("--title"), QStringLiteral("Geometry Change Mod"),
-                   QStringLiteral("--yes-label"), QStringLiteral("„Wabernde Fenster“ deaktivieren"),
-                   QStringLiteral("--no-label"), QStringLiteral("Aktiviert lassen"),
+                   QStringLiteral("--yes-label"), tr2("„Wabernde Fenster“ deaktivieren",
+                       "Disable Wobbly Windows"),
+                   QStringLiteral("--no-label"), tr2("Aktiviert lassen",
+                       "Keep enabled"),
                    QStringLiteral("--warningyesno"),
-                   QStringLiteral("„Wabernde Fenster“ und Geometry Change Mod sind gleichzeitig aktiv. Beide verformen dieselben Fenster.\n\nSolange „Wabernde Fenster“ läuft, pausiert Geometry Change Mod.")});
+                   tr2("„Wabernde Fenster“ und Geometry Change Mod sind gleichzeitig aktiv. Beide verformen dieselben Fenster.\n\nSolange „Wabernde Fenster“ läuft, pausiert Geometry Change Mod.",
+                       "Wobbly Windows and Geometry Change Mod are both enabled. Both deform the same windows.\n\nGeometry Change Mod pauses as long as Wobbly Windows is running.")});
     return true;
 }
 
@@ -259,7 +269,8 @@ void GeometryChangeModEffect::showNoticeOnce()
     }
     group.writeEntry("NoticeShown", true);
     group.sync();
-    notify(QStringLiteral("Dieser Effekt ersetzt „Wabernde Fenster“, bitte nicht beide aktivieren. Die Stärke stellst du in den Einstellungen von Geometry Change Mod ein."));
+    notify(tr2("Dieser Effekt ersetzt „Wabernde Fenster“, bitte nicht beide aktivieren. Die Stärke stellst du in den Einstellungen von Geometry Change Mod ein.",
+                       "This effect replaces Wobbly Windows, please don't enable both. Set the wobbliness in the settings of Geometry Change Mod."));
 }
 
 void GeometryChangeModEffect::notify(const QString &text)

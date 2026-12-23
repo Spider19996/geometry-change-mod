@@ -27,7 +27,7 @@ It is a fork of [Geometry Change](https://github.com/peterfajdiga/kwin4_effect_g
 
 > [!WARNING]
 > **Don't use it together with Wobbly Windows.**
-> This effect replaces it. If both are enabled, a dialog asks whether to disable Wobbly Windows. As long as it stays enabled, this effect pauses. The dialog and notifications are in German and need `kdialog`.
+> This effect replaces it. If both are enabled, a dialog asks whether to disable Wobbly Windows. As long as it stays enabled, this effect pauses. Dialogs are in German on German systems, otherwise in English.
 
 ## Settings
 
