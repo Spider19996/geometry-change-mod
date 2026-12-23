@@ -43,31 +43,25 @@ This effect replaces it. If both are enabled, a dialog asks whether to disable W
 
 ## Install
 
-Tested with KWin 6.7.4 on Wayland only.
-
-Dependencies on Debian-based distributions:
+For Debian-based distributions with Plasma 6. Tested with KWin 6.7.4 on Wayland only.
 
 ```sh
-sudo apt install kwin-dev extra-cmake-modules cmake g++ qt6-base-dev libkf6config-dev libkf6configwidgets-dev libkf6coreaddons-dev libkf6i18n-dev libkf6kcmutils-dev kdialog
+git clone https://github.com/Spider19996/geometry-change-mod.git
+cd geometry-change-mod
+./install.sh
 ```
 
-Build and install:
+Log out and in again. That's it.
 
-```sh
-cmake -S cpp -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
-cmake --build build
-sudo cmake --install build
-```
+The script installs the build tools, builds the effect, enables it and disables Wobbly Windows.
 
-Log out and in again, then enable **Geometry Change Mod** under System Settings → Window Management → Desktop Effects.
+**KWin updates:** `apt` rebuilds the effect automatically afterwards, just log in again. If a new KWin version changes its interfaces the build can fail; you will see `BUILD FAILED` (details in `/var/log/geometry-change-mod.log`).
 
-**After a KWin update** you have to build and install it again. A bug in a compiled effect can crash KWin, so use it at your own risk.
+**Updating the mod:** `git pull && ./install.sh`
 
-## Uninstall
+**Uninstall:** `./uninstall.sh`
 
-```sh
-sudo xargs rm < build/install_manifest.txt
-```
+A bug in a compiled effect can crash KWin, so use it at your own risk.
 
 ## Credits and license
 
