@@ -35,14 +35,20 @@ installed = os.environ.get("INSTALLED") or subprocess.run(
 if not installed:
     sys.exit(0)
 
-time.sleep(float(os.environ.get("DELAY", "60")))  # the network may not be up right after login
-try:
-    request = urllib.request.Request(API, headers={"User-Agent": "geometry-change-mod"})
-    with urllib.request.urlopen(request, timeout=20) as response:
-        release = json.load(response)
-    latest = release["tag_name"].removeprefix("v")
-    assets = [asset["browser_download_url"] for asset in release["assets"]]
-except (OSError, ValueError, KeyError, TypeError, AttributeError):
+request = urllib.request.Request(API, headers={"User-Agent": "geometry-change-mod"})
+# the network may not be up right after login: try soon, then keep trying for a while
+delay = float(os.environ.get("DELAY", "5"))
+for attempt in range(12):
+    time.sleep(delay if attempt == 0 else 2 * delay)
+    try:
+        with urllib.request.urlopen(request, timeout=20) as response:
+            release = json.load(response)
+        latest = release["tag_name"].removeprefix("v")
+        assets = [asset["browser_download_url"] for asset in release["assets"]]
+        break
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        pass
+else:
     sys.exit(0)  # offline or unexpected answer: try again at the next login
 
 state["checked"] = today
