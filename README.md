@@ -1,9 +1,10 @@
-# kwin4_effect_geometry_change
-A KWin animation for windows moved or resized by programs or scripts
+# Geometry Change (Krohnkite-Fix)
 
-https://user-images.githubusercontent.com/22796326/234871172-03881400-36f5-40d8-bb5d-1f67960cfe8f.mp4
+Fork of [peterfajdiga/kwin4_effect_geometry_change](https://github.com/peterfajdiga/kwin4_effect_geometry_change) (GPLv3), based on version 1.5.
+
+Change: windows snapped into place by a tiling script such as Krohnkite after you drag and release them are animated instead of jumping.
+
+It installs under its own ID (`kwin4_effect_geometry_change_krohnkite`), so store updates of the original do not overwrite it. Enable only one of the two.
 
 ## Installation
-Download the [latest release](https://github.com/peterfajdiga/kwin4_effect_geometry_change/releases/latest) and extract it into _~/.local/share/kwin/effects/_.
-
-Or clone the repo and run `make install`.
+Run `make install`, then enable the effect in System Settings.

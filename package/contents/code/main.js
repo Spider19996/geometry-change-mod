@@ -52,7 +52,7 @@ class GeometryChangeEffect {
 
     onWindowFrameGeometryChanged(window, oldGeometry) {
         const windowTypeSupportsAnimation = window.normalWindow || window.dialog || window.modal;
-        const isUserMoveResize = window.move || window.resize || this.userResizing;
+        const isUserMoveResize = window.move || window.resize;
         const maximizationChange = window.geometryChangeData.maximizedStateAboutToChange;
         window.geometryChangeData.maximizedStateAboutToChange = false;
         if (
