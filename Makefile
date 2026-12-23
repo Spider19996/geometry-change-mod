@@ -6,7 +6,7 @@ install:
 	kpackagetool6 --type=KWin/Effect -i ./package || kpackagetool6 --type=KWin/Effect -u ./package
 
 uninstall:
-	kpackagetool6 --type=KWin/Effect -r kwin4_effect_geometry_change_krohnkite
+	kpackagetool6 --type=KWin/Effect -r kwin4_effect_geometry_change_mod
 
 package:
-	tar -czf ./kwin4_effect_geometry_change_krohnkite_${subst .,_,${VERSION}}.tar.gz ./package --transform s/package/kwin4_effect_geometry_change_krohnkite/
+	tar -czf ./kwin4_effect_geometry_change_mod_${subst .,_,${VERSION}}.tar.gz ./package --transform s/package/kwin4_effect_geometry_change_mod/

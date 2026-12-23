@@ -1,7 +1,7 @@
 {
     "KPackageStructure": "KWin/Effect",
     "KPlugin": {
-        "Name": "Geometry Change (Krohnkite-Fix)",
+        "Name": "Geometry Change Mod",
         "Description": "Animation for windows being moved or resized by programs or scripts",
         "Description[sl]": "Animacija za okna, ki jih preoblikujejo programi ali skripte",
         "Description[nl]": "Toon een animatie als een venster wordt verplaatst of van grootte wijzigt door een programma of script",
@@ -12,15 +12,15 @@
                 "Name": "Peter Fajdiga"
             }
         ],
-        "Id": "kwin4_effect_geometry_change_krohnkite",
+        "Id": "kwin4_effect_geometry_change_mod",
         "License": "GPLv3",
-        "Version": "1.5-krohnkite.1",
+        "Version": "1.5-mod.1",
         "EnabledByDefault": false,
         "ServiceTypes": ["KWin/Effect"]
     },
     "X-KDE-ConfigModule": "kcm_kwin4_genericscripted",
     "X-KDE-Ordering": "60",
-    "X-KDE-PluginKeyword": "kwin4_effect_geometry_change_krohnkite",
+    "X-KDE-PluginKeyword": "kwin4_effect_geometry_change_mod",
     "X-KWin-Config-TranslationDomain": "kwin_effects",
     "X-Plasma-API": "javascript",
     "X-Plasma-MainScript": "code/main.js"
