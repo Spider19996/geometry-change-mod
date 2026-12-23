@@ -26,7 +26,7 @@ layout = QVBoxLayout(dialog)
 message = QLabel(
     "Geometry Change Mod konnte für die neue KWin-Version nicht gebaut werden "
     "und läuft deshalb nicht.\n\n"
-    "Vielleicht gibt es schon ein Update des Mods: git pull && ./install.sh\n"
+    "Vielleicht gibt es auf GitHub schon eine neue .deb des Mods.\n"
     "Bis dahin kannst du „Wabernde Fenster“ wieder einschalten."
 )
 message.setWordWrap(True)

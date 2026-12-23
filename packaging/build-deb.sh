@@ -14,10 +14,8 @@ cp -r "$here/cpp" "$root/usr/src/geometry-change-mod/"
 # a package is installed to be used: on unless the user switches it off
 sed -i 's/"EnabledByDefault": false/"EnabledByDefault": true/' "$root/usr/src/geometry-change-mod/cpp/metadata.json"
 
-sed -e 's|/usr/local/src/geometry-change-mod|/usr/src/geometry-change-mod|' \
-    -e 's|/usr/local/bin/|/usr/bin/|' \
-    "$here/autorebuild/rebuild.sh" >"$root/usr/lib/geometry-change-mod/rebuild"
-cp "$here/autorebuild/warn.py" "$root/usr/bin/geometry-change-mod-warn"
+cp "$here/packaging/rebuild.sh" "$root/usr/lib/geometry-change-mod/rebuild"
+cp "$here/packaging/warn.py" "$root/usr/bin/geometry-change-mod-warn"
 chmod 755 "$root/usr/lib/geometry-change-mod/rebuild" "$root/usr/bin/geometry-change-mod-warn"
 
 echo 'DPkg::Post-Invoke { "if [ -x /usr/lib/geometry-change-mod/rebuild ]; then /usr/lib/geometry-change-mod/rebuild; fi"; };' \

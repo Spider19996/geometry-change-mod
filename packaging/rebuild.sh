@@ -1,13 +1,13 @@
 #!/bin/sh
 # Run by apt after package changes: rebuilds the effect when KWin has a new version.
 # Never fails, so that a broken build cannot break apt.
-SRC=${SRC:-/usr/local/src/geometry-change-mod}
+SRC=${SRC:-/usr/src/geometry-change-mod}
 STAMP=${STAMP:-/var/lib/geometry-change-mod/kwin-version}
 LOG=${LOG:-/var/log/geometry-change-mod.log}
 PREFIX=${PREFIX:-/usr}
 # holds the KWin version the last failed build was for
 FAILED=${FAILED:-/var/lib/geometry-change-mod/failed}
-WARN=${WARN:-/usr/local/bin/geometry-change-mod-warn}
+WARN=${WARN:-/usr/bin/geometry-change-mod-warn}
 
 # show the dialog to everyone logged in; the autostart entry covers later logins
 warn_users() {

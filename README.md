@@ -16,7 +16,7 @@ It is a fork of [Geometry Change](https://github.com/peterfajdiga/kwin4_effect_g
 | Dragging with the mouse | not animated | wobbles |
 | Cross-fade | optional | optional, with "Glide" |
 | Duration, excluded window classes | yes | yes |
-| Installation | KDE Store | compile it yourself |
+| Installation | KDE Store | one `.deb` package, compiles itself during installation |
 
 ### Compared to Wobbly Windows
 
@@ -45,7 +45,7 @@ It is a fork of [Geometry Change](https://github.com/peterfajdiga/kwin4_effect_g
 
 For Debian-based distributions with Plasma 6. Tested with KWin 6.7.4 on Wayland only.
 
-### Package (easiest)
+### Package
 
 Download the `.deb` from the [latest release](https://github.com/Spider19996/geometry-change-mod/releases/latest) and install it:
 
@@ -55,23 +55,18 @@ sudo apt install ./geometry-change-mod_*_all.deb
 
 Log out and in again. The package compiles the effect on your machine, and again after KWin updates. If Wobbly Windows is enabled, a dialog asks to disable it. Remove it with `sudo apt remove geometry-change-mod`.
 
-### From source
+### Build the package yourself
 
 ```sh
 git clone https://github.com/Spider19996/geometry-change-mod.git
 cd geometry-change-mod
-./install.sh
+./packaging/build-deb.sh
+sudo apt install ./build/geometry-change-mod_*_all.deb
 ```
 
-Log out and in again. That's it.
+**KWin updates:** `apt` rebuilds the effect automatically afterwards, just log in again. If a new KWin version changes its interfaces the build can fail; a dialog lets you view or copy the log (also in `/var/log/geometry-change-mod.log`).
 
-The script installs the build tools, builds the effect, enables it and disables Wobbly Windows.
-
-**KWin updates** (both ways): `apt` rebuilds the effect automatically afterwards, just log in again. If a new KWin version changes its interfaces the build can fail; a dialog lets you view or copy the log (also in `/var/log/geometry-change-mod.log`).
-
-**Updating the mod:** `git pull && ./install.sh`
-
-**Uninstall:** `./uninstall.sh`
+**Updating the mod:** install the newer `.deb`.
 
 A bug in a compiled effect can crash KWin, so use it at your own risk.
 
