@@ -66,11 +66,7 @@ sudo apt install ./build/geometry-change-mod_*_all.deb
 
 **KWin updates:** `apt` rebuilds the effect automatically afterwards, just log in again. If a new KWin version changes its interfaces the build can fail; a dialog lets you view or copy the log (also in `/var/log/geometry-change-mod.log`).
 
-**Updating the mod:** once a day at login, the package asks GitHub for the latest release and tells you about a new one (GitHub sees your IP address). It downloads and installs nothing by itself. Install the newer `.deb` yourself. To turn the check off, tick the box in that dialog, or run:
-
-```sh
-sudo sed -i 's/^Exec=.*/&\nHidden=true/' /etc/xdg/autostart/geometry-change-mod-update-check.desktop
-```
+**Updating the mod:** once a day at login, the package asks GitHub for the latest release and tells you about a new one (GitHub sees your IP address). It downloads and installs nothing by itself. Install the newer `.deb` yourself. To turn the check off, untick it in the effect's settings (or tick the box in that dialog).
 
 A bug in a compiled effect can crash KWin, so use it at your own risk.
 

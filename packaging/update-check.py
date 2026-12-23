@@ -26,8 +26,12 @@ def save():
         json.dump(state, file)
 
 
+# the same switch as in the effect's settings
+CONFIG = ["--file", "kwinrc", "--group", "Effect-wobblywindows", "--key", "CheckForUpdates"]
+enabled = subprocess.run(["kreadconfig6", *CONFIG, "--default", "true"], capture_output=True, text=True).stdout
+
 today = datetime.date.today().isoformat()
-if state.get("disabled") or state.get("checked") == today:
+if enabled.strip() == "false" or state.get("checked") == today:
     sys.exit(0)
 
 installed = os.environ.get("INSTALLED") or subprocess.run(
@@ -88,7 +92,8 @@ box.addButton(tr("Später", "Later"), QMessageBox.ButtonRole.RejectRole)
 box.exec()
 
 state["notified"] = latest
-state["disabled"] = never.isChecked()
 save()
+if never.isChecked():
+    subprocess.run(["kwriteconfig6", *CONFIG, "--type", "bool", "false"])
 if box.clickedButton() == download:
     QDesktopServices.openUrl(QUrl(url))

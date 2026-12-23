@@ -32,6 +32,7 @@ private Q_SLOTS:
     void wobblinessChanged();
 
 private:
+    void translateToGerman();
     ::Ui::GeometryChangeModEffectConfigForm m_ui;
 };
 

@@ -5,6 +5,9 @@
                           http://www.kde.org/standards/kcfg/1.0/kcfg.xsd" >
     <kcfgfile arg="true"/>
     <group name="Effect-wobblywindows">
+        <entry name="CheckForUpdates" type="Bool">
+            <default>true</default>
+        </entry>
         <entry name="ExcludedWindowClasses" type="String">
             <default>krunner,yakuake</default>
         </entry>

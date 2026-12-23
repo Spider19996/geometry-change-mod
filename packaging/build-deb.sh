@@ -46,7 +46,7 @@ Package: geometry-change-mod
 Version: $version
 Architecture: all
 Maintainer: Spider19996 <53911689+Spider19996@users.noreply.github.com>
-Depends: kwin-dev (>= 4:6.7), extra-cmake-modules, cmake, g++, make, qt6-base-dev, libkf6config-dev, libkf6configwidgets-dev, libkf6coreaddons-dev, libkf6i18n-dev, libkf6kcmutils-dev, kdialog, python3-pyqt6
+Depends: kwin-dev (>= 4:6.7), extra-cmake-modules, cmake, g++, make, qt6-base-dev, libkf6config-dev, libkf6configwidgets-dev, libkf6coreaddons-dev, libkf6i18n-dev, libkf6kcmutils-dev, kdialog, python3-pyqt6, libkf6config-bin
 Section: kde
 Priority: optional
 Homepage: https://github.com/Spider19996/geometry-change-mod
