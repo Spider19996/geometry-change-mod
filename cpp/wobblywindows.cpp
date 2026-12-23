@@ -462,6 +462,10 @@ void GeometryChangeModEffect::postPaintScreen()
         m_updateRegion = Region();
     }
 
+    // a snap can cross the whole screen, the region of the last shape is not enough then
+    if (!windows.isEmpty()) {
+        effects->addRepaintFull();
+    }
     if (!m_glides.isEmpty()) {
         const auto gliding = m_glides.keys();
         for (EffectWindow *w : gliding) {
@@ -589,6 +593,10 @@ void GeometryChangeModEffect::slotWindowFrameGeometryChanged(EffectWindow *w, co
     WindowWobblyInfos &wwi = windows[w];
     wwi.status = Free;
     wwi.speed = m_snapSpeed;
+    // A far jump must not tear the window apart. A change of size needs at least that much room.
+    const RectF to = w->frameGeometry();
+    wwi.slackX = std::max(0.15 * to.width(), std::fabs(to.width() - oldGeometry.width()));
+    wwi.slackY = std::max(0.15 * to.height(), std::fabs(to.height() - oldGeometry.height()));
     wwi.can_wobble_top = wwi.can_wobble_left = wwi.can_wobble_right = wwi.can_wobble_bottom = true;
     // Pull at a single point near the title bar, as if the window was grabbed there.
     // Pinning more points moves the window almost rigidly.
@@ -612,6 +620,7 @@ void GeometryChangeModEffect::startMovedResized(EffectWindow *w)
     WindowWobblyInfos &wwi = windows[w];
     wwi.status = Moving;
     wwi.speed = 1.0;
+    wwi.slackX = wwi.slackY = 0.0;
     const RectF &rect = w->frameGeometry();
 
     qreal x_increment = rect.width() / (wwi.width - 1.0);
@@ -1108,6 +1117,16 @@ bool GeometryChangeModEffect::updateWindowWobblyDatas(EffectWindow *w, qreal tim
 #endif
     }
 
+    if (wwi.slackX > 0.0 && wwi.status != Moving) {
+        const Pair pulled = wwi.position[1];
+        for (unsigned int i = 0; i < wwi.count; ++i) {
+            const qreal restX = pulled.x + wwi.origin[i].x - wwi.origin[1].x;
+            const qreal restY = pulled.y + wwi.origin[i].y - wwi.origin[1].y;
+            wwi.position[i].x = std::clamp(wwi.position[i].x, restX - wwi.slackX, restX + wwi.slackX);
+            wwi.position[i].y = std::clamp(wwi.position[i].y, restY - wwi.slackY, restY + wwi.slackY);
+        }
+    }
+
     if (!wwi.can_wobble_top) {
         for (unsigned int i = 0; i < wwi.width; ++i) {
             for (unsigned j = 0; j < wwi.width - 1; ++j) {
@@ -1145,7 +1164,20 @@ bool GeometryChangeModEffect::updateWindowWobblyDatas(EffectWindow *w, qreal tim
     qCDebug(KWIN_WOBBLYWINDOWS) << "sum_acc : " << acc_sum << "  ***  sum_vel :" << vel_sum;
 #endif
 
-    wwi.wobblying = !(acc_sum < m_stopAcceleration && vel_sum < m_stopVelocity);
+    // Let go of, the window eases towards its real shape. The thresholds below are about motion only,
+    // so without this it could stop a few pixels off and jump when it is drawn normally again.
+    qreal offset = 0.0;
+    if (wwi.status != Moving) {
+        const qreal pull = std::min(1.0, 0.004 * time);
+        for (unsigned int i = 0; i < wwi.count; ++i) {
+            Pair &pos = wwi.position[i];
+            pos.x += (wwi.origin[i].x - pos.x) * pull;
+            pos.y += (wwi.origin[i].y - pos.y) * pull;
+            offset = std::max({offset, std::fabs(wwi.origin[i].x - pos.x), std::fabs(wwi.origin[i].y - pos.y)});
+        }
+    }
+
+    wwi.wobblying = !(acc_sum < m_stopAcceleration && vel_sum < m_stopVelocity && offset < 0.5);
     if (wwi.status != Moving && !wwi.wobblying) {
         windows.remove(w);
         unredirect(w);

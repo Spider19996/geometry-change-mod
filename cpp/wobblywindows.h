@@ -166,6 +166,9 @@ private:
         bool wobblying = false;
         // time scale of the physics, set by the duration for snaps
         qreal speed = 1.0;
+        // snaps only: how far a point may trail behind the pulled one, 0 means unlimited
+        qreal slackX = 0.0;
+        qreal slackY = 0.0;
 
         // for resizing. Only sides that have moved will wobble
         bool can_wobble_top, can_wobble_left, can_wobble_right, can_wobble_bottom;
