@@ -16,6 +16,8 @@ sed -i 's/"EnabledByDefault": false/"EnabledByDefault": true/' "$root/usr/src/ge
 
 cp "$here/packaging/rebuild.sh" "$root/usr/lib/geometry-change-mod/rebuild"
 cp "$here/packaging/warn.py" "$root/usr/bin/geometry-change-mod-warn"
+cp "$here/packaging/update-check.py" "$root/usr/bin/geometry-change-mod-update-check"
+chmod 755 "$root/usr/bin/geometry-change-mod-update-check"
 chmod 755 "$root/usr/lib/geometry-change-mod/rebuild" "$root/usr/bin/geometry-change-mod-warn"
 
 echo 'DPkg::Post-Invoke { "if [ -x /usr/lib/geometry-change-mod/rebuild ]; then /usr/lib/geometry-change-mod/rebuild; fi"; };' \
@@ -28,7 +30,16 @@ Exec=/usr/bin/geometry-change-mod-warn
 NoDisplay=true
 OnlyShowIn=KDE;
 DESKTOP
-printf '/etc/apt/apt.conf.d/90geometry-change-mod\n/etc/xdg/autostart/geometry-change-mod-warn.desktop\n' >"$root/DEBIAN/conffiles"
+cat >"$root/etc/xdg/autostart/geometry-change-mod-update-check.desktop" <<'DESKTOP'
+[Desktop Entry]
+Type=Application
+Name=Geometry Change Mod update check
+Exec=/usr/bin/geometry-change-mod-update-check
+NoDisplay=true
+OnlyShowIn=KDE;
+DESKTOP
+printf '/etc/xdg/autostart/geometry-change-mod-update-check.desktop\n' >"$root/DEBIAN/conffiles"
+printf '/etc/apt/apt.conf.d/90geometry-change-mod\n/etc/xdg/autostart/geometry-change-mod-warn.desktop\n' >>"$root/DEBIAN/conffiles"
 
 cat >"$root/DEBIAN/control" <<CONTROL
 Package: geometry-change-mod
