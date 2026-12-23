@@ -55,7 +55,7 @@ Log out and in again. That's it.
 
 The script installs the build tools, builds the effect, enables it and disables Wobbly Windows.
 
-**KWin updates:** `apt` rebuilds the effect automatically afterwards, just log in again. If a new KWin version changes its interfaces the build can fail; you will see `BUILD FAILED` (details in `/var/log/geometry-change-mod.log`).
+**KWin updates:** `apt` rebuilds the effect automatically afterwards, just log in again. If a new KWin version changes its interfaces the build can fail; a dialog lets you view or copy the log (also in `/var/log/geometry-change-mod.log`).
 
 **Updating the mod:** `git pull && ./install.sh`
 

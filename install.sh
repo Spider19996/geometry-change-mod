@@ -5,7 +5,7 @@ set -e
 cd "$(dirname "$0")"
 
 sudo apt-get install -y kwin-dev extra-cmake-modules cmake g++ qt6-base-dev libkf6config-dev \
-    libkf6configwidgets-dev libkf6coreaddons-dev libkf6i18n-dev libkf6kcmutils-dev kdialog
+    libkf6configwidgets-dev libkf6coreaddons-dev libkf6i18n-dev libkf6kcmutils-dev kdialog python3-pyqt6
 sudo ./autorebuild/install.sh
 [ -f /var/lib/geometry-change-mod/kwin-version ] || { echo "Installation failed."; exit 1; }
 
